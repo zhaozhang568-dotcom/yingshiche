@@ -9,7 +9,9 @@
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
          background: linear-gradient(180deg,#fdf2f6,#fdeef4 40%,#fdf6f9); color:#333; min-height:100vh; }
-  .wrap { max-width: 480px; margin: 0 auto; padding: 14px 14px 96px; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 14px 14px 0; height:100dvh; display:flex; flex-direction:column; }
+  .pages { flex:1; overflow-y:auto; padding-bottom:96px; -webkit-overflow-scrolling:touch; scrollbar-width:none; }
+  .pages::-webkit-scrollbar { display:none; }
   .head { display:flex; align-items:center; gap:10px; padding:6px 2px 12px; }
   .logo { width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#f78fb3,#e75480);
           display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px; }
@@ -101,6 +103,7 @@
   </div></div>
   <div class="banner"><span>📢 接口中心 · 祝您观影愉快！</span><span>欢迎使用 ›</span></div>
 
+  <div class="pages">
   <div class="page" id="page-hall">
     <div class="sec-title">站点大厅</div>
     <input class="hall-search" id="hall-search" placeholder="🔍 搜索源...">
