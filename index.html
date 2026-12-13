@@ -98,8 +98,16 @@
   </div>
   <div class="player"><div class="player-in">
     <div class="player-head"><span class="eq"><i></i><i></i><i></i><i></i></span>影视车电台 · 网易云热歌榜</div>
-    <iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width="100%" height="66"
-      src="https://music.163.com/outchain/player?type=0&id=3778678&auto=0&height=66"></iframe>
+    <div style="display:flex;align-items:center;gap:12px;padding:8px 14px 12px">
+      <div id="disc" style="width:46px;height:46px;border-radius:50%;flex:none;cursor:pointer;background:conic-gradient(#f78fb3,#e75480,#a855f7,#38bdf8,#f78fb3);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px">♪</div>
+      <div style="flex:1;min-width:0">
+        <div id="song-name" style="font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">网易云热歌</div>
+        <div style="height:4px;background:#f6dce9;border-radius:2px;margin-top:8px;overflow:hidden"><i id="prog" style="display:block;height:100%;width:0;background:#e75480"></i></div>
+      </div>
+      <button id="pbtn" style="background:#e75480;color:#fff;border:none;width:38px;height:38px;border-radius:50%;font-size:15px;cursor:pointer;flex:none">▶</button>
+      <button id="nbtn" style="background:#fdf7fa;color:#e75480;border:1px solid #f6dce9;width:34px;height:34px;border-radius:50%;font-size:13px;cursor:pointer;flex:none">⏭</button>
+    </div>
+    <audio id="audio" preload="none"></audio>
   </div></div>
   <div class="banner"><span>📢 接口中心 · 祝您观影愉快！</span><span>欢迎使用 ›</span></div>
 
@@ -175,6 +183,18 @@
     };
   });
 
+  var playlist=[["起风了","1365898491"],["孤勇者","1901371647"],["海底","1807130164"],["错位时空","1827609439"],["大鱼","29764564"]];
+  var pi=0, audio=document.getElementById('audio'), pbtn=document.getElementById('pbtn'),
+      disc=document.getElementById('disc'), prog=document.getElementById('prog');
+  function loadSong(){ audio.src='https://music.163.com/song/media/outer/url?id='+playlist[pi][1]+'.mp3';
+    document.getElementById('song-name').textContent=playlist[pi][0]; }
+  loadSong();
+  function togglePlay(){ if(audio.paused){audio.play();pbtn.textContent='⏸';disc.style.animation='spin 6s linear infinite';}
+    else{audio.pause();pbtn.textContent='▶';disc.style.animation='';} }
+  pbtn.onclick=togglePlay; disc.onclick=togglePlay;
+  document.getElementById('nbtn').onclick=function(){ pi=(pi+1)%playlist.length; loadSong(); audio.play(); pbtn.textContent='⏸'; };
+  audio.onended=function(){ document.getElementById('nbtn').onclick(); };
+  audio.ontimeupdate=function(){ if(audio.duration) prog.style.width=(audio.currentTime/audio.duration*100)+'%'; };
   function toast(t){ var el=document.getElementById('toast'); el.textContent=t;
     el.classList.add('show'); setTimeout(function(){el.classList.remove('show')},1400); }
   document.addEventListener('click', function(e){
