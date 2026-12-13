@@ -183,17 +183,21 @@
     };
   });
 
-  var playlist=[["起风了","1365898491"],["孤勇者","1901371647"],["海底","1807130164"],["错位时空","1827609439"],["大鱼","29764564"]];
-  var pi=0, audio=document.getElementById('audio'), pbtn=document.getElementById('pbtn'),
+  var playlist=[], pi=0, audio=document.getElementById('audio'), pbtn=document.getElementById('pbtn'),
       disc=document.getElementById('disc'), prog=document.getElementById('prog');
-  function loadSong(){ audio.src='https://music.163.com/song/media/outer/url?id='+playlist[pi][1]+'.mp3';
-    document.getElementById('song-name').textContent=playlist[pi][0]; }
-  loadSong();
+  function loadSong(){ if(!playlist.length) return; audio.src=playlist[pi].url;
+    document.getElementById('song-name').textContent=playlist[pi].name+' · '+playlist[pi].artist; }
+  fetch('https://api.injahow.cn/meting/?server=netease&type=playlist&id=3778678')
+    .then(function(r){return r.json();})
+    .then(function(d){ playlist=d.slice(0,30); loadSong(); })
+    .catch(function(){ document.getElementById('song-name').textContent='歌单加载失败'; });
   function togglePlay(){ if(audio.paused){audio.play();pbtn.textContent='⏸';disc.style.animation='spin 6s linear infinite';}
     else{audio.pause();pbtn.textContent='▶';disc.style.animation='';} }
   pbtn.onclick=togglePlay; disc.onclick=togglePlay;
-  document.getElementById('nbtn').onclick=function(){ pi=(pi+1)%playlist.length; loadSong(); audio.play(); pbtn.textContent='⏸'; };
-  audio.onended=function(){ document.getElementById('nbtn').onclick(); };
+  function nextSong(){ if(!playlist.length) return; pi=(pi+1)%playlist.length; loadSong(); audio.play(); pbtn.textContent='⏸'; }
+  document.getElementById('nbtn').onclick=nextSong;
+  audio.onended=nextSong;
+  audio.onerror=function(){ if(playlist.length>1) nextSong(); };
   audio.ontimeupdate=function(){ if(audio.duration) prog.style.width=(audio.currentTime/audio.duration*100)+'%'; };
   function toast(t){ var el=document.getElementById('toast'); el.textContent=t;
     el.classList.add('show'); setTimeout(function(){el.classList.remove('show')},1400); }
