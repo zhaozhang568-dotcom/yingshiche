@@ -189,7 +189,7 @@
     document.getElementById('song-name').textContent=playlist[pi].name+' · '+playlist[pi].artist; }
   fetch('https://api.injahow.cn/meting/?server=netease&type=playlist&id=10127771727')
     .then(function(r){return r.json();})
-    .then(function(d){ playlist=d.slice(0,30); loadSong(); })
+    .then(function(d){ playlist=d; pi=Math.floor(Math.random()*playlist.length); loadSong(); })
     .catch(function(){ document.getElementById('song-name').textContent='歌单加载失败'; });
   function togglePlay(){ if(audio.paused){audio.play();pbtn.textContent='⏸';disc.style.animation='spin 6s linear infinite';}
     else{audio.pause();pbtn.textContent='▶';disc.style.animation='';} }
